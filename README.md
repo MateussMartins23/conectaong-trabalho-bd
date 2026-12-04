@@ -1,34 +1,52 @@
 # ConectaONG — painel do banco de dados
 
-Trabalho de Banco de Dados: plataforma que conecta voluntários a ONGs (PostgreSQL na Aiven).
+Trabalho de Banco de Dados: aplicação web que acessa o banco da plataforma ConectaONG, que conecta voluntários a ONGs (PostgreSQL na Aiven).
 
-- `consumo.py` — menu no terminal com o CRUD de ONGs e voluntários e as consultas (SQL puro via SQLAlchemy, sem ORM).
-- `servidor.py` — API REST (FastAPI) usada pelo frontend. Toda resposta traz o SQL executado.
-- `frontend/` — painel web em React + Tailwind.
-- `api/index.py` — entrada da API na Vercel.
-- `limpar_tabelas.py` — esvazia todas as tabelas (TRUNCATE) para repopular o banco.
-- `docs/CONSULTAS.md` — as 8 consultas do sistema com objetivo, SQL e resultado (gerado por `python docs/gerar_consultas.py`).
+A aplicação tem CRUD completo de ONGs e de voluntários e consultas de apoio à gestão (ranking de voluntários, vagas abertas, voluntários por ONG, certificados e participação por ONG). Cada operação tem o botão **Visualizar consulta**, que mostra o SQL executado no banco.
 
-## Configuração
+Publicada em: https://conectaong-trabalho-bd.vercel.app
 
-Crie um arquivo `.env` na raiz (ele não vai para o git):
+## Tecnologias
 
-```
-DATABASE_URL=postgres://usuario:senha@host:porta/defaultdb?sslmode=require
-```
+- **Banco de dados:** PostgreSQL
+- **API:** Python, FastAPI e SQLAlchemy (SQL escrito à mão, sem ORM)
+- **Painel web:** React, Tailwind CSS e Vite
 
-## Rodar local
+## Estrutura
 
-```bash
-pip install -r requirements.txt
-uvicorn servidor:app --reload --port 8000     # API
+- `frontend/` — painel web.
+- `servidor.py` — API REST usada pelo painel.
+- `consumo.py` — conexão com o banco e comandos SQL compartilhados com a API.
+- `api/index.py` e `vercel.json` — publicação na Vercel.
+- `docs/CONSULTAS.md` — as 8 consultas do sistema com objetivo, SQL e resultado.
 
-cd frontend && npm install && npm run dev      # painel em http://localhost:5173
-```
+## Como rodar
 
-Menu no terminal: `python consumo.py`
+Requisitos: Python 3.10+ e Node.js 18+.
 
-## Deploy (Vercel)
+1. Crie um arquivo `.env` na raiz do projeto com a conexão do banco (ele não vai para o git):
 
-O `vercel.json` faz o build do frontend e publica a API em `/api`.
-Cadastre a variável de ambiente `DATABASE_URL` no projeto da Vercel.
+   ```
+   DATABASE_URL=postgres://usuario:senha@host:porta/defaultdb?sslmode=require
+   ```
+
+2. Instale as dependências e suba a API:
+
+   ```bash
+   pip install -r requirements.txt
+   uvicorn servidor:app --reload --port 8000
+   ```
+
+3. Em outro terminal, suba o painel:
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+4. Abra http://localhost:5173.
+
+## Publicação (Vercel)
+
+O `vercel.json` gera o painel e publica a API em `/api`. Cadastre a variável de ambiente `DATABASE_URL` no projeto da Vercel.

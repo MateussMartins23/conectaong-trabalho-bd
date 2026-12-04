@@ -1,6 +1,6 @@
 # Consultas do sistema ConectaONG
 
-Oito consultas SQL (PostgreSQL) que respondem perguntas do dia a dia da plataforma, que conecta voluntários a ONGs. Todas estão implementadas na aplicação (painel web e menu do terminal). Os resultados abaixo são a execução real das consultas no banco do projeto, em 03/12/2026; tabelas longas mostram as 10 primeiras linhas.
+Oito consultas SQL (PostgreSQL) que respondem perguntas do dia a dia da plataforma, que conecta voluntários a ONGs. Todas estão implementadas na aplicação web. Os resultados abaixo são a execução real das consultas no banco do projeto, em 03/12/2026; tabelas longas mostram as 10 primeiras linhas.
 
 | # | Consulta | Joins | Agrupamento e agregação |
 |---|---|---|---|

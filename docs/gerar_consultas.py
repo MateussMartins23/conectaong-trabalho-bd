@@ -208,7 +208,7 @@ def main():
         "# Consultas do sistema ConectaONG",
         "",
         "Oito consultas SQL (PostgreSQL) que respondem perguntas do dia a dia da plataforma, que conecta "
-        "voluntários a ONGs. Todas estão implementadas na aplicação (painel web e menu do terminal). "
+        "voluntários a ONGs. Todas estão implementadas na aplicação web. "
         "Os resultados abaixo são a execução real das consultas no banco do projeto, em "
         f"{date.today():%d/%m/%Y}; tabelas longas mostram as {MAX_LINHAS} primeiras linhas.",
         "",
