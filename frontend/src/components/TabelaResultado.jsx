@@ -25,7 +25,8 @@ const ROTULOS = {
   status_vaga: 'Status da vaga', status_candidatura: 'Status da candidatura', situacao: 'Situação', status: 'Status',
   candidaturas: 'Candidaturas', horas: 'Horas', certificados: 'Certificados', vagas_abertas: 'Vagas abertas',
   titulo: 'Título', tipo: 'Tipo', local: 'Local', data_hora_inicio: 'Início', data_hora_fim: 'Fim',
-  codigo_validacao: 'Código de validação', horas_validadas: 'Horas validadas',
+  codigo_validacao: 'Código de validação', horas_validadas: 'Horas validadas', inscritos: 'Inscritos',
+  voluntarios_atendidos: 'Voluntários atendidos', nota_media: 'Nota média',
 }
 const titulo = (c) => ROTULOS[c] ?? c.charAt(0).toUpperCase() + c.slice(1).replace(/_/g, ' ')
 

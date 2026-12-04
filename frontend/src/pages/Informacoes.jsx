@@ -58,6 +58,14 @@ function Certificados() {
   )
 }
 
+function Impacto() {
+  return (
+    <Operacao secao={SECAO} titulo="Impacto por ONG" textoBotao="Gerar resumo"
+      descricao="Para cada ONG: vagas criadas, candidaturas recebidas, voluntários com presença validada, horas validadas e a nota média que os voluntários deram. As ONGs com mais horas aparecem primeiro."
+      executar={() => api('GET', '/info/impacto-ongs')} />
+  )
+}
+
 export const operacoesInformacoes = {
   secao: SECAO,
   itens: [
@@ -65,5 +73,6 @@ export const operacoesInformacoes = {
     { numero: 10, rotulo: 'Vagas abertas por ONG', Componente: VagasAtivas },
     { numero: 11, rotulo: 'Voluntários de uma ONG', Componente: VoluntariosDaOng },
     { numero: 12, rotulo: 'Certificados', Componente: Certificados },
+    { numero: 13, rotulo: 'Impacto por ONG', Componente: Impacto },
   ],
 }

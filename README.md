@@ -2,11 +2,12 @@
 
 Trabalho de Banco de Dados: plataforma que conecta voluntários a ONGs (PostgreSQL na Aiven).
 
-- `consumo.py` — menu no terminal com o CRUD de ONGs e voluntários e as consultas (SQLAlchemy).
+- `consumo.py` — menu no terminal com o CRUD de ONGs e voluntários e as consultas (SQL puro via SQLAlchemy, sem ORM).
 - `servidor.py` — API REST (FastAPI) usada pelo frontend. Toda resposta traz o SQL executado.
 - `frontend/` — painel web em React + Tailwind.
 - `api/index.py` — entrada da API na Vercel.
 - `limpar_tabelas.py` — esvazia todas as tabelas (TRUNCATE) para repopular o banco.
+- `docs/CONSULTAS.md` — as 8 consultas do sistema com objetivo, SQL e resultado (gerado por `python docs/gerar_consultas.py`).
 
 ## Configuração
 
