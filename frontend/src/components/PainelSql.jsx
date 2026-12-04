@@ -40,11 +40,11 @@ export default function PainelSql({ aberto, aoFechar, sql, titulo }) {
     <div className={`fixed inset-0 z-50 transition-[visibility] duration-300 ${aberto ? 'visible' : 'pointer-events-none invisible'}`} aria-hidden={!aberto}>
       <div onClick={aoFechar}
         className={`absolute inset-0 bg-mata/40 backdrop-blur-[2px] transition-opacity duration-300 ${aberto ? 'opacity-100' : 'opacity-0'}`} />
-      <aside role="dialog" aria-label="Consulta executada"
+      <aside role="dialog" aria-label="SQL da consulta"
         className={`absolute inset-y-0 right-0 flex w-full max-w-[720px] flex-col bg-mata text-folha shadow-2xl transition-transform duration-300 ease-out ${aberto ? 'translate-x-0' : 'translate-x-full'}`}>
         <header className="flex items-start justify-between gap-4 border-b border-white/10 px-7 py-6">
           <div>
-            <h2 className="font-display text-2xl font-semibold tracking-tight">Consulta executada</h2>
+            <h2 className="font-display text-2xl font-semibold tracking-tight">SQL da consulta</h2>
             <p className="mt-1 text-sm text-folha/60">
               {titulo} · {sql.length} {sql.length === 1 ? 'comando enviado' : 'comandos enviados'} ao banco
             </p>
