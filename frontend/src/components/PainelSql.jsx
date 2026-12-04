@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 const PALAVRAS = new RegExp(
   "('(?:[^']|'')*')|\\b(SELECT|FROM|WHERE|LEFT|JOIN|ON|AND|OR|AS|ORDER|BY|GROUP|LIMIT|CASE|WHEN|THEN|ELSE|END|INSERT|INTO|VALUES|UPDATE|SET|DELETE|COUNT|SUM|COALESCE|MAX|FILTER|DESC|ASC|IS|NOT|NULL|CAST|LOCK|TABLE|IN|EXCLUSIVE|MODE|ILIKE|EXISTS|DISTINCT|TEXT)\\b|\\b(\\d+(?:\\.\\d+)?)\\b",
@@ -29,20 +29,12 @@ function desindentar(sql) {
 }
 
 export default function PainelSql({ aberto, aoFechar, sql, titulo }) {
-  const [copiado, setCopiado] = useState(false)
-
   useEffect(() => {
     if (!aberto) return
     const tecla = (e) => e.key === 'Escape' && aoFechar()
     window.addEventListener('keydown', tecla)
     return () => window.removeEventListener('keydown', tecla)
   }, [aberto, aoFechar])
-
-  function copiar() {
-    navigator.clipboard.writeText(sql.map(desindentar).join(';\n\n') + ';')
-    setCopiado(true)
-    setTimeout(() => setCopiado(false), 1600)
-  }
 
   return (
     <div className={`fixed inset-0 z-50 transition-[visibility] duration-300 ${aberto ? 'visible' : 'pointer-events-none invisible'}`} aria-hidden={!aberto}>
@@ -82,12 +74,8 @@ export default function PainelSql({ aberto, aoFechar, sql, titulo }) {
           )}
         </div>
 
-        <footer className="flex items-center justify-between border-t border-white/10 px-7 py-4">
+        <footer className="border-t border-white/10 px-7 py-4">
           <span className="text-xs text-folha/45">Esc fecha o painel</span>
-          <button onClick={copiar} disabled={!sql.length}
-            className="rounded-lg bg-ipe px-4 py-2 text-sm font-semibold text-mata transition hover:brightness-105 disabled:opacity-40">
-            {copiado ? 'SQL copiado' : 'Copiar SQL'}
-          </button>
         </footer>
       </aside>
     </div>
