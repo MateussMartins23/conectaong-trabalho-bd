@@ -69,9 +69,6 @@ export default function App() {
       <aside className="fixed inset-y-0 left-0 hidden w-72 flex-col bg-mata px-5 py-7 lg:flex">
         <div className="px-3"><Marca /></div>
         <div className="mt-10 flex-1 overflow-y-auto"><Navegacao ativa={ativa} escolher={escolher} /></div>
-        <p className="px-3 pt-6 text-xs leading-relaxed text-folha/40">
-          Os números seguem o menu do terminal (consumo.py).
-        </p>
       </aside>
 
       {/* topo + menu (celular e tablet) */}
