@@ -5,7 +5,7 @@ Consultas:
  - Vagas ativas por ONG
  - Voluntarios ligados a uma ONG (situacao: cumprida, aprovada, pendente, recusada, cancelada)
  - Certificados por voluntario
- - Impacto por ONG (vagas, candidaturas, voluntarios atendidos, horas e nota media)
+ - Participacao por ONG (vagas, candidaturas, voluntarios atendidos, horas e nota media)
 
 Conexao: lida do arquivo .env (DATABASE_URL=...) ao lado deste script.
 '''
@@ -296,7 +296,7 @@ def vagas_ativas_por_ong(conn):
     imprimir_resultado(res)
 
 
-def impacto_por_ong(conn):
+def participacao_por_ong(conn):
     # cada candidatura tem no maximo 1 presenca e 1 avaliacao do voluntario: os LEFT JOINs nao duplicam
     imprimir_resultado(conn.execute(text("""
         SELECT o.nome                                                        AS ong,
@@ -374,7 +374,7 @@ MENU = {
     "10": ("Vagas ativas por ONG", vagas_ativas_por_ong),
     "11": ("Voluntarios ligados a uma ONG", voluntarios_da_ong),
     "12": ("Certificados por voluntario", certificados_por_voluntario),
-    "13": ("Impacto por ONG", impacto_por_ong),
+    "13": ("Participacao por ONG", participacao_por_ong),
 }
 SECOES = {"1": "-- ONG", "5": "-- Voluntarios", "9": "-- Consultas"}
 

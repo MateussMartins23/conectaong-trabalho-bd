@@ -11,7 +11,7 @@ Oito consultas SQL (PostgreSQL) que respondem perguntas do dia a dia da platafor
 | 5 | Vagas abertas de uma ONG e número de inscritos | inner e outer (left) | sim |
 | 6 | Voluntários ligados a uma ONG e a situação de cada participação | inner | não (usa CASE e ordenação) |
 | 7 | Certificados emitidos por voluntário | inner | não |
-| 8 | Impacto de cada ONG | outer (left) | sim |
+| 8 | Participação em cada ONG | outer (left) | sim |
 
 ---
 
@@ -306,15 +306,15 @@ _57 linhas no total; exibindo as 10 primeiras._
 
 ---
 
-## 8. Impacto de cada ONG
+## 8. Participação em cada ONG
 
-**Pergunta que responde:** Qual o impacto de cada ONG na plataforma: quantas vagas criou, quantas candidaturas recebeu, quantos voluntários efetivamente atendeu, quantas horas de voluntariado foram validadas e que nota média os voluntários deram a ela?
+**Pergunta que responde:** Como está a participação em cada ONG na plataforma: quantas vagas criou, quantas candidaturas recebeu, quantos voluntários efetivamente atendeu, quantas horas de voluntariado foram validadas e que nota média os voluntários deram a ela?
 
 **Objetivo:** Comparar as ONGs pelo resultado real de voluntariado, base para o relatório de impacto. Todos os relacionamentos entram por LEFT JOIN para que ONGs sem vagas, sem candidaturas ou sem avaliações não sumam do resultado. A avaliação é filtrada no ON para pegar só a nota dada pelo voluntário: como cada candidatura tem no máximo uma presença e uma avaliação desse tipo, as linhas não se duplicam e a soma das horas fica correta. COUNT(DISTINCT) evita contar duas vezes o mesmo voluntário ou a mesma vaga.
 
 **Recursos de SQL:** LEFT JOIN em 4 tabelas, COUNT, COUNT(DISTINCT) com FILTER, SUM com FILTER, AVG, ROUND, COALESCE, GROUP BY, ORDER BY.
 
-**Na aplicação:** Informações › Impacto por ONG (consulta nova).
+**Na aplicação:** Informações › Participação por ONG (consulta nova).
 
 ```sql
 SELECT o.nome                                                        AS ong,

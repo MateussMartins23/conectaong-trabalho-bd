@@ -153,9 +153,9 @@ JOIN ong o         ON o.id_ong = va.fk_ong_id_ong
 ORDER BY v.nome, va.titulo;""",
     },
     {
-        "titulo": "Impacto de cada ONG",
-        "tela": "Informações › Impacto por ONG (consulta nova)",
-        "pergunta": "Qual o impacto de cada ONG na plataforma: quantas vagas criou, quantas candidaturas recebeu, "
+        "titulo": "Participação em cada ONG",
+        "tela": "Informações › Participação por ONG (consulta nova)",
+        "pergunta": "Como está a participação em cada ONG na plataforma: quantas vagas criou, quantas candidaturas recebeu, "
                     "quantos voluntários efetivamente atendeu, quantas horas de voluntariado foram validadas e que nota "
                     "média os voluntários deram a ela?",
         "objetivo": "Comparar as ONGs pelo resultado real de voluntariado, base para o relatório de impacto. Todos os "

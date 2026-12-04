@@ -260,8 +260,8 @@ def vagas_ativas_por_ong(ong: Optional[int] = None):
     return rodar(f)
 
 
-@app.get("/info/impacto-ongs")
-def impacto_por_ong():
+@app.get("/info/participacao-ongs")
+def participacao_por_ong():
     '''Resumo de cada ONG: vagas, candidaturas, voluntarios atendidos, horas e nota media.'''
     def f(conn):
         # Cada candidatura tem no maximo 1 presenca e 1 avaliacao feita pelo voluntario,
