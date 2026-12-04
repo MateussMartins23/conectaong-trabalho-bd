@@ -45,8 +45,8 @@ ORDER BY o.id_ong;""",
        n.nome AS nivel,
        COUNT(c.id_candidatura) AS candidaturas
 FROM voluntario v
-JOIN usuario u          ON u.id_usuario = v.fk_usuario_id_usuario
-JOIN nivel n            ON n.id_nivel = v.fk_nivel_id_nivel
+INNER JOIN usuario u    ON u.id_usuario = v.fk_usuario_id_usuario
+INNER JOIN nivel n      ON n.id_nivel = v.fk_nivel_id_nivel
 LEFT JOIN candidatura c ON c.fk_voluntario_id_usuario = v.fk_usuario_id_usuario
 GROUP BY v.fk_usuario_id_usuario, u.id_usuario, n.id_nivel
 ORDER BY v.fk_usuario_id_usuario;""",
@@ -66,8 +66,8 @@ ORDER BY v.fk_usuario_id_usuario;""",
        COALESCE(SUM(p.horas_validadas) FILTER (WHERE p.validada), 0) AS horas,
        COUNT(ce.id_certificado)                                      AS certificados
 FROM voluntario v
-JOIN candidatura c       ON c.fk_voluntario_id_usuario = v.fk_usuario_id_usuario
-JOIN vaga va             ON va.id_vaga = c.fk_vaga_id_vaga AND va.status = 'encerrada'
+INNER JOIN candidatura c ON c.fk_voluntario_id_usuario = v.fk_usuario_id_usuario
+INNER JOIN vaga va       ON va.id_vaga = c.fk_vaga_id_vaga AND va.status = 'encerrada'
 LEFT JOIN presenca p     ON p.fk_candidatura_aceita_id_candidatura = c.id_candidatura
 LEFT JOIN certificado ce ON ce.fk_presenca_id_presenca = p.id_presenca
 GROUP BY v.fk_usuario_id_usuario, v.nome
@@ -102,7 +102,7 @@ ORDER BY vagas_abertas DESC, o.nome;""",
         "sql": """SELECT v.id_vaga, v.titulo, t.nome AS tipo, v.data_hora_inicio,
        COUNT(c.id_candidatura) AS inscritos
 FROM vaga v
-JOIN tipo_vaga t        ON t.id_tipo_vaga = v.fk_tipo_vaga_id_tipo_vaga
+INNER JOIN tipo_vaga t  ON t.id_tipo_vaga = v.fk_tipo_vaga_id_tipo_vaga
 LEFT JOIN candidatura c ON c.fk_vaga_id_vaga = v.id_vaga AND c.status <> 'cancelada'
 WHERE v.fk_ong_id_ong = :id AND v.status = 'aberta'
 GROUP BY v.id_vaga, t.nome
@@ -127,8 +127,8 @@ ORDER BY v.data_hora_inicio;""",
                ELSE c.status
            END AS situacao
     FROM candidatura c
-    JOIN vaga va      ON va.id_vaga = c.fk_vaga_id_vaga
-    JOIN voluntario v ON v.fk_usuario_id_usuario = c.fk_voluntario_id_usuario
+    INNER JOIN vaga va      ON va.id_vaga = c.fk_vaga_id_vaga
+    INNER JOIN voluntario v ON v.fk_usuario_id_usuario = c.fk_voluntario_id_usuario
     WHERE va.fk_ong_id_ong = :id
 ) x
 ORDER BY situacao, voluntario;""",
@@ -145,11 +145,11 @@ ORDER BY situacao, voluntario;""",
         "sql": """SELECT v.nome AS voluntario, ce.codigo_validacao, va.titulo AS vaga,
        o.nome AS ong, p.horas_validadas
 FROM certificado ce
-JOIN presenca p    ON p.id_presenca = ce.fk_presenca_id_presenca
-JOIN candidatura c ON c.id_candidatura = p.fk_candidatura_aceita_id_candidatura
-JOIN voluntario v  ON v.fk_usuario_id_usuario = c.fk_voluntario_id_usuario
-JOIN vaga va       ON va.id_vaga = c.fk_vaga_id_vaga
-JOIN ong o         ON o.id_ong = va.fk_ong_id_ong
+INNER JOIN presenca p    ON p.id_presenca = ce.fk_presenca_id_presenca
+INNER JOIN candidatura c ON c.id_candidatura = p.fk_candidatura_aceita_id_candidatura
+INNER JOIN voluntario v  ON v.fk_usuario_id_usuario = c.fk_voluntario_id_usuario
+INNER JOIN vaga va       ON va.id_vaga = c.fk_vaga_id_vaga
+INNER JOIN ong o         ON o.id_ong = va.fk_ong_id_ong
 ORDER BY v.nome, va.titulo;""",
     },
     {
