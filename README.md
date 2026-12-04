@@ -9,7 +9,7 @@ Publicada em: https://conectaong-trabalho-bd.vercel.app
 ## Tecnologias
 
 - **Banco de dados:** PostgreSQL
-- **API:** Python, FastAPI e SQLAlchemy (SQL escrito à mão, sem ORM)
+- **API:** Python, FastAPI e SQLAlchemy
 - **Painel web:** React, Tailwind CSS e Vite
 
 ## Estrutura
