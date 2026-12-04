@@ -1,6 +1,6 @@
 # Consultas do sistema ConectaONG
 
-Oito consultas SQL (PostgreSQL) que respondem perguntas do dia a dia da plataforma, que conecta voluntários a ONGs. Todas estão implementadas na aplicação web. Os resultados abaixo são a execução real das consultas no banco do projeto, em 04/12/2026; tabelas longas mostram as 10 primeiras linhas.
+Oito consultas SQL (PostgreSQL) que respondem perguntas do dia a dia da plataforma, que conecta voluntários a ONGs. Todas estão implementadas na aplicação web. Os resultados abaixo são a execução real das consultas no banco do projeto, em 03/12/2026; tabelas longas mostram as 10 primeiras linhas.
 
 | # | Consulta | Joins | Agrupamento e agregação |
 |---|---|---|---|
@@ -69,8 +69,8 @@ SELECT v.fk_usuario_id_usuario AS id, v.nome, u.email, v.pontuacao,
        n.nome AS nivel,
        COUNT(c.id_candidatura) AS candidaturas
 FROM voluntario v
-INNER JOIN usuario u    ON u.id_usuario = v.fk_usuario_id_usuario
-INNER JOIN nivel n      ON n.id_nivel = v.fk_nivel_id_nivel
+JOIN usuario u          ON u.id_usuario = v.fk_usuario_id_usuario
+JOIN nivel n            ON n.id_nivel = v.fk_nivel_id_nivel
 LEFT JOIN candidatura c ON c.fk_voluntario_id_usuario = v.fk_usuario_id_usuario
 GROUP BY v.fk_usuario_id_usuario, u.id_usuario, n.id_nivel
 ORDER BY v.fk_usuario_id_usuario;
@@ -113,8 +113,8 @@ SELECT v.nome,
        COALESCE(SUM(p.horas_validadas) FILTER (WHERE p.validada), 0) AS horas,
        COUNT(ce.id_certificado)                                      AS certificados
 FROM voluntario v
-INNER JOIN candidatura c ON c.fk_voluntario_id_usuario = v.fk_usuario_id_usuario
-INNER JOIN vaga va       ON va.id_vaga = c.fk_vaga_id_vaga AND va.status = 'encerrada'
+JOIN candidatura c       ON c.fk_voluntario_id_usuario = v.fk_usuario_id_usuario
+JOIN vaga va             ON va.id_vaga = c.fk_vaga_id_vaga AND va.status = 'encerrada'
 LEFT JOIN presenca p     ON p.fk_candidatura_aceita_id_candidatura = c.id_candidatura
 LEFT JOIN certificado ce ON ce.fk_presenca_id_presenca = p.id_presenca
 GROUP BY v.fk_usuario_id_usuario, v.nome
@@ -194,7 +194,7 @@ _8 linha(s)._
 SELECT v.id_vaga, v.titulo, t.nome AS tipo, v.data_hora_inicio,
        COUNT(c.id_candidatura) AS inscritos
 FROM vaga v
-INNER JOIN tipo_vaga t  ON t.id_tipo_vaga = v.fk_tipo_vaga_id_tipo_vaga
+JOIN tipo_vaga t        ON t.id_tipo_vaga = v.fk_tipo_vaga_id_tipo_vaga
 LEFT JOIN candidatura c ON c.fk_vaga_id_vaga = v.id_vaga AND c.status <> 'cancelada'
 WHERE v.fk_ong_id_ong = 2 AND v.status = 'aberta'
 GROUP BY v.id_vaga, t.nome
@@ -235,8 +235,8 @@ SELECT * FROM (
                ELSE c.status
            END AS situacao
     FROM candidatura c
-    INNER JOIN vaga va      ON va.id_vaga = c.fk_vaga_id_vaga
-    INNER JOIN voluntario v ON v.fk_usuario_id_usuario = c.fk_voluntario_id_usuario
+    JOIN vaga va      ON va.id_vaga = c.fk_vaga_id_vaga
+    JOIN voluntario v ON v.fk_usuario_id_usuario = c.fk_voluntario_id_usuario
     WHERE va.fk_ong_id_ong = 2
 ) x
 ORDER BY situacao, voluntario;
@@ -277,11 +277,11 @@ _22 linhas no total; exibindo as 10 primeiras._
 SELECT v.nome AS voluntario, ce.codigo_validacao, va.titulo AS vaga,
        o.nome AS ong, p.horas_validadas
 FROM certificado ce
-INNER JOIN presenca p    ON p.id_presenca = ce.fk_presenca_id_presenca
-INNER JOIN candidatura c ON c.id_candidatura = p.fk_candidatura_aceita_id_candidatura
-INNER JOIN voluntario v  ON v.fk_usuario_id_usuario = c.fk_voluntario_id_usuario
-INNER JOIN vaga va       ON va.id_vaga = c.fk_vaga_id_vaga
-INNER JOIN ong o         ON o.id_ong = va.fk_ong_id_ong
+JOIN presenca p    ON p.id_presenca = ce.fk_presenca_id_presenca
+JOIN candidatura c ON c.id_candidatura = p.fk_candidatura_aceita_id_candidatura
+JOIN voluntario v  ON v.fk_usuario_id_usuario = c.fk_voluntario_id_usuario
+JOIN vaga va       ON va.id_vaga = c.fk_vaga_id_vaga
+JOIN ong o         ON o.id_ong = va.fk_ong_id_ong
 ORDER BY v.nome, va.titulo;
 ```
 
