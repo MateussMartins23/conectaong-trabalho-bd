@@ -1,0 +1,9 @@
+# segredos: a string do banco fica so no .env local e nas variaveis da Vercel
+.env
+.env.*
+
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+.vercel/

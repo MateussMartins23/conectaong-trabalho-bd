@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Paleta: manguezal capixaba + ipe amarelo */
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-folha: #eef1ec;   /* fundo */
+  --color-mata: #13261f;    /* texto e barra lateral */
+  --color-mangue: #0f6b5c;  /* primaria */
+  --color-mangue-escuro: #0b5246;
+  --color-mangue-claro: #e1eee8;
+  --color-ipe: #e2b23a;     /* destaque, usado com parcimonia */
+  --color-musgo: #5e6e66;   /* texto secundario */
+  --color-linha: #d6ddd7;   /* bordas */
+  --color-tijolo: #b4442e;  /* erro / acao destrutiva */
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-folha font-sans text-mata;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-mangue);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-ipe) 45%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
